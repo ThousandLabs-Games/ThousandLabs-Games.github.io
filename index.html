@@ -1,166 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<title>Thousand Labs Games</title>
+<meta name="claude:search" content="Site de Thousand Labs Games : une mer au soleil couchant en 3D avec trois îles que l'on survole en défilant, une par jeu. New World (jeux de soirée), Showdown (duels à deux) et Full Moon (loup-garou), puis les écrans, les prix et la façon de débloquer un jeu.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thousand Labs Games — Jeux et divertissement</title>
-<meta name="description" content="Thousand Labs Games crée des jeux et du contenu de divertissement : hors ligne, sans abonnement, avec des références d'ici. Découvrez New World : Action ou Vérité, Incognito et Blitz.">
-<meta name="theme-color" content="#0d0b1a">
-<meta property="og:title" content="Thousand Labs Games">
-<meta property="og:description" content="Des jeux et du divertissement, hors ligne et sans abonnement. Découvrez New World.">
-<meta property="og:image" content="https://thousandlabs-games.github.io/New_World/icon-512.png">
-<meta property="og:url" content="https://thousandlabs-games.github.io/">
+<meta name="description" content="Trois jeux pour jouer ensemble sur un seul téléphone : New World, Showdown et Full Moon. Hors ligne, sans publicité, sans abonnement. Essai complet de 7 jours.">
+<meta name="theme-color" content="#c9683f">
+<meta property="og:title" content="Thousand Labs Games"><meta property="og:description" content="Trois jeux pour jouer ensemble sur un seul téléphone. Essai complet de 7 jours."><meta property="og:image" content="https://thousandlabs-games.github.io/apercu.jpg"><meta property="og:url" content="https://thousandlabs-games.github.io/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="new-world-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{--bg:#0d0b1a;--bg2:#161330;--card:#1b1738;--line:#2f2860;--txt:#f3f1ff;--muted:#a9a3cf;--pri:#8b5cf6;--pink:#ec4899;--orange:#f97316;--gold:#fbbf24}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;color:var(--txt);background:var(--bg);line-height:1.55}
-  a{color:#c4b5fd}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{background:radial-gradient(900px 500px at 75% 10%,#3b1d6e 0%,transparent 60%),radial-gradient(700px 400px at 10% 90%,#4a1236 0%,transparent 60%),var(--bg)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-  .brand b{display:block;font-size:18px;letter-spacing:2px;line-height:1}
-  .brand span{display:block;font-size:13px;letter-spacing:3.2px;line-height:1.4;color:#f9a8d4}
-  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
-  .nav-links a{color:#fff;text-decoration:none;font-weight:500;padding:10px 0}
-  .nav-links a:hover{color:#f9a8d4}
-  .hero{padding:56px 0 80px;display:flex;flex-wrap:wrap;align-items:center;gap:40px}
-  .hero-text{flex:1 1 420px}
-  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 18px;letter-spacing:-1px}
-  .hero h1 em{font-style:normal;background:linear-gradient(135deg,#a78bfa,#f472b6,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{font-size:19px;color:#d4cff0;margin:0 0 28px;max-width:560px}
-  .hero-mark{flex:0 1 280px;display:flex;justify-content:center}
-  .hero-mark img{width:240px;height:240px;border-radius:54px;box-shadow:0 30px 80px #ec489944}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none}
-  .btn-grad{background:linear-gradient(135deg,var(--pri),var(--pink));color:#fff}
-  .btn-grad:hover{filter:brightness(1.1)}
-  .btn-ghost{border:2px solid #fff;color:#fff;margin-left:10px}
-  .btn-ghost:hover{background:#fff;color:var(--bg)}
-  section{padding:64px 0}
-  h2{font-size:32px;margin:0 0 8px;letter-spacing:-.5px}
-  .lead{color:var(--muted);margin:0 0 32px;font-size:17px}
-  .game{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
-  .game img{width:120px;height:120px;border-radius:28px;flex-shrink:0}
-  .game .g{flex:1 1 300px}
-  .game h3{margin:0 0 4px;font-size:28px}
-  .tag{font-size:14px;font-weight:500;color:#f9a8d4}
-  .game p{color:var(--muted);margin:12px 0}
-  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
-  .mode{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
-  .mode b{display:block;font-size:17px;margin-bottom:4px}
-  .mode span{color:var(--muted);font-size:15px}
-  .soon{margin-top:20px;border:1.5px dashed var(--line);border-radius:20px;padding:22px;color:var(--muted);text-align:center}
-  .points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-  .point h3{margin:10px 0 6px;font-size:19px}
-  .point p{margin:0;color:var(--muted)}
-  .point svg{display:block}
-  .contact{background:linear-gradient(135deg,#4c1d95,#9d174d);border-radius:24px;padding:40px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-  .contact p{color:#f3e8ff;margin:0}
-  .btn-white{background:#fff;color:#4c1d95}
-  footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-  footer a{color:var(--muted)}
-  @media (max-width:520px){.btn-ghost{margin:12px 0 0}.hero{padding-top:32px}.hero-mark img{width:180px;height:180px;border-radius:40px}}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(polices/inter.woff2) format("woff2")}
+@font-face{font-family:Sofia;font-weight:100 900;font-display:swap;src:url(polices/sofia.woff2) format("woff2")}
+@font-face{font-family:Grenze;font-weight:100 900;font-display:swap;src:url(polices/grenze.woff2) format("woff2")}
+:root{color-scheme:light;--sable:#ffd9a3;--encre:#34152f;--sec:#6a3b4c;--vif:#d8431f;--or:#ffc445;--fil:#e6a970}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--sable);color:var(--encre);font:450 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.022em;margin:0;text-wrap:balance}h2{font-size:clamp(28px,7vw,44px)}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--vif);outline-offset:4px;border-radius:3px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:11px 26px;border-radius:6px;background:var(--or);color:#34152f;font-weight:650;text-decoration:none}.b:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav class="nav" aria-label="Navigation principale">
-      <a class="brand" href="./" aria-label="Thousand Labs Games, accueil">
-        <svg width="40" height="40" viewBox="0 -2 120 120" aria-hidden="true"><path d="M20 102 V22 L60 72 L100 22 V102" fill="none" stroke="#fff" stroke-width="15"/><circle cx="60" cy="44" r="7" fill="#ec4899"/><circle cx="70" cy="27" r="4.5" fill="#f97316"/></svg>
-        <div><b>THOUSAND LABS</b><span>GAMES</span></div>
-      </a>
-      <div class="nav-links">
-        <a href="#jeux">Nos jeux</a>
-        <a href="#pourquoi">Pourquoi nous</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-    <div class="hero">
-      <div class="hero-text">
-        <h1>Des jeux pour <em>se divertir</em>, partout.</h1>
-        <p>Thousand Labs Games est la branche divertissement de Thousand Labs. Nous créons des jeux et du contenu de divertissement : simples à lancer, sans compte ni abonnement, avec des références qui parlent à tout le monde.</p>
-        <a class="btn btn-grad" href="#jeux">Découvrir nos jeux</a>
-        <a class="btn btn-ghost" href="https://thousandlabs-games.github.io/New_World/">Jouer à New World</a>
-      </div>
-      <div class="hero-mark"><img src="new-world-512.png" alt="Icône de New World"></div>
-    </div>
-  </div>
-</header>
-
+<style>
+#fond{position:fixed;inset:0;height:100lvh;z-index:0;background:#d07a4e}#fond img,#fond canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}#fond .vu{opacity:1}
+.nav{color:#fff;text-shadow:0 1px 8px rgb(74 24 44/.55);position:absolute;z-index:4;left:0;right:0;top:0;padding:14px 0}.nav .w{display:flex;justify-content:space-between;align-items:center;gap:14px}.nav a{text-decoration:none;font-weight:550;padding:10px 0}.nav .m{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}.nav .m img{border-radius:7px}.nav nav{display:flex;gap:20px}
+.ch{color:#fff;position:relative;z-index:1;min-height:100svh;display:flex;align-items:flex-end;pointer-events:none}.ch::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgb(74 22 48/.62) 42%,rgb(62 18 46/.9))}.ch .w{position:relative;padding-bottom:34px}.ch a,.ch button{pointer-events:auto}
+.ch h1{font-size:clamp(33px,8.700vw,60px)}.ch h2{font-size:clamp(48px,14vw,104px);line-height:.95}.ch p{margin:12px 0 0;font-size:18px;max-width:40ch;color:#fff1e2}.ch .f{color:#ffd9b0;font-size:16px;margin-top:8px}.ch .act{display:flex;align-items:center;gap:22px;margin-top:20px}.ch .act a:not(.b){font-weight:600;text-underline-offset:5px;padding:12px 0}
+#nw h2{font-weight:850}#sd h2{font-family:Sofia,Impact,sans-serif;font-weight:800;font-size:clamp(72px,21vw,150px);line-height:.82;transform:skewX(-7deg);transform-origin:0 100%;letter-spacing:0}#fm h2{font-family:Grenze,Georgia,serif;font-weight:700;letter-spacing:0;font-size:clamp(68px,20vw,140px);line-height:.8}
+.noms{position:fixed;inset:0;z-index:2;pointer-events:none;transition:opacity .3s}.noms button{position:absolute;left:0;top:0;pointer-events:auto;font-weight:600;font-size:16px;white-space:nowrap;min-height:44px;padding:0 10px 34px;text-shadow:0 1px 3px rgb(74 22 48/.9),0 0 14px rgb(74 22 48/.9);color:#fff}.noms button::after{content:"";position:absolute;left:50%;bottom:4px;width:1px;height:27px;background:linear-gradient(#fff,rgb(255 255 255/.15))}.noms.non{opacity:0;visibility:hidden}
+@media(min-width:900px){.ch{align-items:center}.ch::before{inset:0 45% 0 0;background:linear-gradient(90deg,rgb(74 22 48/.84),rgb(74 22 48/.55) 60%,transparent)}.ch .w>div{max-width:500px}.ch p{font-size:20px}}
+</style>
+<div id="fond" aria-hidden="true"><img id="aff" class="vu" src="captures/nuit-0.webp" alt="" fetchpriority="high"><canvas id="cv"></canvas></div>
+<header class="nav"><div class="w"><a class="m" href="#haut"><img src="logo.svg" width="36" height="36" alt="">Thousand Labs Games</a><nav><a href="#prix">Prix</a><a href="#questions">Aide</a></nav></div></header>
+<div class="noms non" id="noms"><button data-v="nw">New World</button><button data-v="sd">Showdown</button><button data-v="fm">Full Moon</button></div>
 <main>
-  <section id="jeux">
-    <div class="wrap">
-      <h2>Nos jeux</h2>
-      <p class="lead">Ouvrez le jeu dans votre navigateur et installez-le sur votre écran d'accueil : il marche ensuite sans Internet.</p>
-      <article class="game">
-        <img src="new-world-192.png" alt="">
-        <div class="g">
-          <h3>New World</h3>
-          <span class="tag">Jeux de soirée · 2 à 15 joueurs · 18+ pour les niveaux osés</span>
-          <p>Trois jeux dans une seule appli, pour toute la soirée. Avec le mode Soirée, les perdants d'Incognito prennent un gage Action ou Vérité.</p>
-          <div class="modes">
-            <div class="mode"><b>Action ou Vérité</b><span>500 cartes sur 4 niveaux, de Soft à Extrême, avec une roue, des jokers et des cartes spéciales : Duel, Vote, Règle…</span></div>
-            <div class="mode"><b>Incognito</b><span>Trouvez les Undercovers et Mr. White. 500 paires de mots, des packs par pays et 15 rôles spéciaux.</span></div>
-            <div class="mode"><b>Blitz</b><span>Faites deviner un maximum de mots à votre équipe avant la fin du chrono, en 3 manches : décrire, un seul mot, mime. Plus de 1 000 mots.</span></div>
-          </div>
-          <a class="btn btn-grad" href="https://thousandlabs-games.github.io/New_World/">Jouer maintenant</a>
-          <a class="btn btn-ghost" style="margin-left:6px" href="https://github.com/ThousandLabs-Games/New_World">Dépôt officiel</a>
-        </div>
-      </article>
-      <div class="soon">D'autres jeux et contenus arrivent. Restez connectés.</div>
-    </div>
-  </section>
-
-  <section id="pourquoi" style="padding-top:0">
-    <div class="wrap">
-      <h2>Pourquoi nos jeux</h2>
-      <p class="lead">Pensés pour se divertir simplement, seul ou à plusieurs.</p>
-      <div class="points">
-        <div class="point">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-          <h3>Rien à configurer</h3><p>Pas de compte à créer : on ouvre et on joue. En groupe, un seul téléphone suffit.</p>
-        </div>
-        <div class="point">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M10.7 5.1A15 15 0 0 1 22 8.8"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M15 10.4a10 10 0 0 1 4 2.5"/><circle cx="12" cy="20" r="1"/></svg>
-          <h3>Hors ligne</h3><p>Une fois installés, nos jeux marchent partout, même sans connexion.</p>
-        </div>
-        <div class="point">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
-          <h3>Sans abonnement</h3><p>7 jours d'essai complet, puis 1 000 F une seule fois : tout est débloqué pour toujours.</p>
-        </div>
-        <div class="point">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>
-          <h3>Des références d'ici</h3><p>Du contenu qui nous ressemble, du Sénégal au Maroc, que vous pouvez enrichir vous-mêmes.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" style="padding-top:0">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <h2>Débloquer un jeu</h2>
-          <p>Écrivez-nous sur WhatsApp avec l'identifiant affiché dans l'écran Activation du jeu.</p>
-        </div>
-        <a class="btn btn-white" href="https://wa.me/221711216581">WhatsApp : 71 121 65 81</a>
-      </div>
-    </div>
-  </section>
+<section class="ch" id="haut"><div class="w"><div><h1>Un téléphone, vos amis, toute la nuit.</h1><p>Trois jeux à jouer ensemble, sans Internet et sans publicité. Touchez une île, ou descendez.</p><div class="act"><a class="b" href="#nw">Découvrir les jeux</a></div></div></div></section>
+<section class="ch" id="nw"><div class="w"><div><h2>New World</h2><p>Action ou Vérité, Incognito et Blitz : la soirée entière dans un téléphone qui passe de main en main.</p><p class="f">2 à 15 joueurs</p><div class="act"><a class="b" data-j="0">Jouer</a><a href="#ecrans">Voir les écrans</a></div></div></div></section>
+<section class="ch" id="sd"><div class="w"><div><h2>Showdown</h2><p>Lames, tirs, vide et bluff. Dix duels face à face, des tournois jusqu'à seize, une échelle à gravir seul.</p><p class="f">1 ou 2 joueurs, tournois de 3 à 16</p><div class="act"><a class="b" data-j="1">Jouer</a><a href="#e-sd">Voir les écrans</a></div></div></div></section>
+<section class="ch" id="fm"><div class="w"><div><h2>Full Moon</h2><p>Le loup-garou autour d'un vrai meneur. Le téléphone distribue dix-huit rôles et lui souffle chaque étape de la nuit.</p><p class="f">5 à 18 joueurs et un meneur</p><div class="act"><a class="b" data-j="2">Jouer</a><a href="#e-fm">Voir les écrans</a></div></div></div></section>
+<style>
+.suite{position:relative;z-index:3;background:var(--sable)}.suite section{padding:64px 0 0}.jx{padding-top:30px}.jx+.jx{border-top:1px solid var(--fil);margin-top:34px}.jx h3{font-size:23px}.jx p{margin:6px 0 16px;color:var(--sec);max-width:60ch}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin-inline:-20px;padding:0 20px 8px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail figure{flex:0 0 min(52vw,232px);margin:0;scroll-snap-align:start}.rail img{display:block;width:100%;height:auto;border-radius:12px;border:0;background:#4a1c3c;box-shadow:0 10px 24px -12px rgb(74 22 48/.7)}.rail figcaption{font-size:15px;line-height:1.35;color:var(--sec);margin-top:8px}
+@media(min-width:900px){.jx{display:grid;grid-template-columns:300px 1fr;gap:44px}.rail{margin:0;padding:0 0 8px}}
+</style>
+<div class="suite">
+<section id="ecrans"><div class="w"><h2>Dans les jeux</h2>
+<div class="jx" id="e-nw"><div><h3>New World</h3><p>Plus de 900 cartes sur quatre niveaux, un mot secret et ses infiltrés, des mots à faire deviner contre la montre. Vos propres cartes s'envoient par un lien.</p></div><div class="rail" tabindex="0" aria-label="Écrans de New World"><figure><img loading="lazy" src="captures/nw-1.webp" width="390" height="800" alt="Accueil de New World"><figcaption>Quatre façons de jouer</figcaption></figure><figure><img loading="lazy" src="captures/nw-2.webp" width="390" height="800" alt="Roue de New World"><figcaption>La roue désigne le suivant</figcaption></figure></div></div>
+<div class="jx" id="e-sd"><div><h3>Showdown</h3><p>Six combats en temps réel ou à l'aveugle, quatre épreuves express. Quatre armes, des parades, un sol qui s'effondre.</p></div><div class="rail" tabindex="0" aria-label="Écrans de Showdown"><figure><img loading="lazy" src="captures/sd-1.webp" width="390" height="800" alt="Combat à l'arme blanche"><figcaption>Blades : l'arme blanche</figcaption></figure><figure><img loading="lazy" src="captures/sd-2.webp" width="390" height="800" alt="Tirs à ricochets"><figcaption>Crossfire : tirs et ricochets</figcaption></figure><figure><img loading="lazy" src="captures/sd-3.webp" width="390" height="800" alt="Arène d'hexagones"><figcaption>Ring Out : le sol s'effondre</figcaption></figure><figure><img loading="lazy" src="captures/sd-4.webp" width="390" height="800" alt="Choix secret de Standoff"><figcaption>Standoff : tout au bluff</figcaption></figure></div></div>
+<div class="jx" id="e-fm"><div><h3>Full Moon</h3><p>Dix-huit rôles, de la Voyante au Joueur de flûte. Le meneur lit la phrase affichée, note le choix, et voit d'un geste qui est qui. Sans meneur, le téléphone peut aussi prendre sa place.</p></div><div class="rail" tabindex="0" aria-label="Écrans de Full Moon"><figure><img loading="lazy" src="captures/fm-1.webp" width="390" height="800" alt="Carte de rôle de Full Moon"><figcaption>Votre rôle, pour vos yeux</figcaption></figure><figure><img loading="lazy" src="captures/fm-2.webp" width="390" height="800" alt="Écran du meneur pendant la nuit"><figcaption>Le meneur lit, le téléphone note</figcaption></figure><figure><img loading="lazy" src="captures/fm-3.webp" width="390" height="800" alt="Liste des rôles de la partie"><figcaption>Lui seul sait qui est qui</figcaption></figure><figure><img loading="lazy" src="captures/fm-4.webp" width="390" height="800" alt="Le débat du village"><figcaption>Le jour, tout le village accuse</figcaption></figure></div></div>
+</div></section>
+<style>
+#prix p.i{color:var(--sec);max-width:56ch;margin:12px 0 22px}.off article{display:grid;grid-template-columns:1fr auto;gap:3px 18px;padding:19px 0;border-top:1px solid var(--fil);align-items:baseline}.off h3{font-size:20px}.off strong{font-size:23px;font-weight:700;white-space:nowrap}.off p{margin:0;grid-column:1/-1;color:var(--sec);max-width:62ch}.off a{grid-column:1/-1;justify-self:start;font-weight:600;text-underline-offset:4px;padding:9px 0}.off .p strong,.off .p h3{color:#b32f10}
+.pas{margin:18px 0 0;padding:24px 0 0;border-top:1px solid var(--fil);list-style:none;counter-reset:p;display:grid;gap:15px}.pas li{counter-increment:p;display:grid;grid-template-columns:32px 1fr}.pas li::before{content:counter(p);font-weight:700;color:#b32f10;font-size:19px}
+@media(min-width:900px){.off article{grid-template-columns:300px 1fr auto;gap:0 44px}.off p{grid-column:auto}.off strong{order:1}.off a{grid-column:2;order:2}.pas{grid-template-columns:repeat(3,1fr);gap:36px}}
+</style>
+<section id="prix"><div class="w"><h2>Un seul paiement, à vie</h2><p class="i">Chaque jeu s'essaie en entier pendant 7 jours. Ensuite, un paiement unique le débloque sur votre téléphone.</p>
+<div class="off"><article class="p"><h3>Le Pass, les trois jeux</h3><strong>2 000 F</strong><p>New World, Showdown et Full Moon.</p></article><article><h3>Un seul jeu</h3><strong>1 000 F</strong><p>Celui que vous voulez.</p></article><article><h3>Une série écrite pour vous</h3><strong>3 000 F</strong><p>Anniversaire, mariage, sortie : donnez-nous les prénoms et quelques anecdotes, nous écrivons 40 cartes New World sur votre groupe. Vous les recevez par lien.</p><a href="https://wa.me/221711216581?text=Bonjour%2C%20je%20souhaite%20une%20s%C3%A9rie%20New%20World%20%C3%A9crite%20pour%20mon%20groupe.%20Occasion%20%3A%20" target="_blank" rel="noopener">Demander une série</a></article></div>
+<ol class="pas"><li><span>Dans le jeu, ouvrez « Débloquer » : votre identifiant s'y trouve.</span></li><li><span>Payez par Wave ou Orange Money au <b>78 145 66 70</b>, ou en espèces.</span></li><li><span>Envoyez l'identifiant sur WhatsApp au <b>71 121 65 81</b>. Vous recevez votre code.</span></li></ol></div></section>
+<style>
+details{border-top:1px solid var(--fil)}summary{cursor:pointer;font-weight:600;font-size:18px;padding:16px 32px 16px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:5px;top:23px;width:9px;height:9px;border:solid var(--vif);border-width:0 2px 2px 0;transform:rotate(45deg)}[open] summary::after{transform:rotate(-135deg);top:28px}details p{margin:0 0 18px;max-width:64ch;color:var(--sec)}
+footer{padding:44px 0 46px;margin-top:44px;border-top:1px solid var(--fil)}footer .w{display:flex;flex-wrap:wrap;gap:2px 28px}footer a{font-weight:550;padding:10px 0;text-underline-offset:4px}footer p{flex-basis:100%;margin:12px 0 0;color:var(--sec);font-size:15px}
+@media(min-width:900px){#questions .w{display:grid;grid-template-columns:300px 1fr;gap:44px}}
+</style>
+<section id="questions"><div class="w"><h2 style="margin-bottom:22px">Questions</h2><div>
+<details><summary>Faut-il Internet pour jouer ?</summary><p>Seulement la première fois. Une fois installé sur l'écran d'accueil, le jeu marche partout, même en mode avion.</p></details>
+<details><summary>Ça marche sur iPhone ?</summary><p>Oui, sur iPhone, Android et ordinateur. Sur iPhone, ouvrez le jeu dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p></details>
+<details><summary>Faut-il créer un compte ?</summary><p>Non. Vos parties et vos cartes restent sur votre téléphone.</p></details>
+<details><summary>Que se passe-t-il après les 7 jours ?</summary><p>Le jeu se verrouille et garde vos données. Votre code les rouvre telles quelles.</p></details>
+<details><summary>Et si je change de téléphone ?</summary><p>Écrivez-nous sur WhatsApp avec l'ancien et le nouvel identifiant : nous regardons votre cas avec vous.</p></details>
+</div></div></section>
+<footer><div class="w"><a href="https://wa.me/221711216581" target="_blank" rel="noopener">WhatsApp : 71 121 65 81</a><a href="https://thousandlabs.github.io/">Thousand Labs, nos applications</a><p>© 2026 Thousand Labs Games, la branche divertissement de Thousand Labs.</p></div></footer>
+</div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Thousand Labs Games, la branche divertissement de <a href="https://thousandlabs.github.io/">Thousand Labs</a></span>
-    <a href="https://github.com/ThousandLabs-Games">Nos jeux sur GitHub</a>
-  </div>
-</footer>
+<script>
+/* Adresses des jeux : le seul endroit à changer si un dépôt change de nom */
+const ADR = ["https://thousandlabs-games.github.io/New_World/", "https://thousandlabs-games.github.io/showdown/", "https://thousandlabs-games.github.io/full-moon/"];
+const q = s => document.querySelector(s); document.querySelectorAll("[data-j]").forEach(a => a.href = ADR[a.dataset.j]);
+const ch = [...document.querySelectorAll(".ch")], noms = q("#noms"), nb = [...noms.children]; let nuit = null, vue = 0, haut_ = ch[0].offsetHeight; addEventListener("resize", () => haut_ = ch[0].offsetHeight);
+nb.forEach(b => b.onclick = () => q("#" + b.dataset.v).scrollIntoView());
+function place() { const y = scrollY, h = haut_, p = Math.min(3, Math.max(0, y / h)); if (nuit) { nuit.aller(p); nuit.visible(y < h * 4); } else { const i = Math.round(p); if (i !== vue) { vue = i; q("#aff").src = `captures/nuit-${i}.webp`; } } noms.classList.toggle("non", !nuit || p > .28); }
+addEventListener("scroll", place, { passive: true }); addEventListener("resize", place); place();
+/* Les noms suivent leur île sur la vue d'ensemble */
+let tailles = []; const mesure = () => tailles = nb.map(b => [b.offsetWidth, b.offsetHeight]); addEventListener("resize", mesure);
+function etiquettes() { if (nuit && !noms.classList.contains("non")) { if (!tailles.length) mesure(); nb.forEach((b, i) => { const [x, y] = nuit.ecran(i), [l, h] = tailles[i]; b.style.transform = `translate(${Math.min(innerWidth - l - 4, Math.max(4, x - l / 2)).toFixed(1)}px,${Math.max(66, y - h).toFixed(1)}px)`; }); } requestAnimationFrame(etiquettes); }
+/* La 3D se charge après la page ; des images la remplacent si elle ne peut pas s'afficher */
+const secours = () => { nuit = null; vue = -1; q("#cv").classList.remove("vu"); q("#aff").classList.add("vu"); place(); };
+async function charger() { try { const m = await import("./scene.js"); nuit = await m.creerNuit(q("#cv"), { calme: matchMedia("(prefers-reduced-motion:reduce)").matches }); q("#cv").addEventListener("secours", secours); place(); q("#cv").classList.add("vu"); setTimeout(() => nuit && q("#aff").classList.remove("vu"), 600); etiquettes(); } catch (e) { secours(); } }
+if (!(navigator.connection && navigator.connection.saveData)) (window.requestIdleCallback || (f => setTimeout(f, 150)))(charger);
+</script>
 </body>
 </html>
