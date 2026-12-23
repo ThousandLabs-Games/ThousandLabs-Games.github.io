@@ -89,12 +89,13 @@ h1,h2,.t{font-family:var(--titre),Impact,sans-serif;font-weight:800;line-height:
 .podium{text-align:center}.podium h2{font-size:clamp(68px,22vw,124px);overflow-wrap:anywhere;color:#ff8a55}
 .gage{font:800 32px/1.04 var(--titre),Impact,sans-serif;margin:6px 0 10px}
 @media (prefers-reduced-motion:reduce){.temps i{animation:temps 6s linear forwards!important}}
+.versjeux{position:absolute;top:10px;left:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:rgba(20,6,32,.55);color:#fff;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-const APP = { name: "Showdown", k: "sd", prefix: "SD", version: "1.0.0", price: "1 000 F", pricePass: "2 000 F", site: "https://thousandlabs-games.github.io/showdown/", repo: "https://github.com/ThousandLabs-Games/ThousandLabs-Games.github.io" };
+const APP = { name: "Showdown", k: "sd", prefix: "SD", version: "1.0.1", price: "1 000 F", pricePass: "2 000 F", site: "https://thousandlabs-games.github.io/showdown/", repo: "https://github.com/ThousandLabs-Games/ThousandLabs-Games.github.io" };
 /* ===== Noyau commun des jeux Thousand Labs Games =====
    Stockage, sons, fenêtres, icônes, licence (essai de 7 jours + code signé), partage d'image, installation.
    Chaque jeu définit d'abord APP = {name, k, prefix, version, price, site, repo, pub}. */
@@ -105,6 +106,9 @@ const WA = "221711216581", WA_TXT = "71 121 65 81", PAY_TXT = "78 145 66 70";
 /* Clé publique de New World : la seule de tous les jeux */
 const CLE = { x: "gwc78zldjurWjIIEKM5X7RrI_YlO1wu8Ic3v4-JFHHw", y: "xnSzDe_6d_eGuJRO8z5d867LmmE07nNn131pkRen0hA" };
 const SITE = "https://thousandlabs-games.github.io/";
+/* Ouvert dans New World (l'appli commune) : bouton de retour vers tous les jeux */
+const HUB = (() => { try { return window.parent !== window && window.parent.TGHUB || null; } catch (e) { return null; } })();
+window.tgAccueil = () => ECRAN === "accueil";
 const lsGet = (k, d) => { try { const v = localStorage.getItem(APP.k + "_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(APP.k + "_" + k, JSON.stringify(v)); } catch (e) {} };
 const SET = Object.assign({ sound: true, vibr: true }, lsGet("set", {}));
@@ -203,8 +207,8 @@ const inter = (l, k) => `<button class="inter" role="switch" aria-checked="${!!S
 let INST = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); INST = e; });
 const autonome = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
-const blocInstall = () => autonome() ? "" : `<section class="bloc"><h3>${ic("down")} Installer</h3><p>Le jeu marche ensuite sans Internet.</p>${INST ? `<button class="btn plein" data-a="installer">Installer sur ce téléphone</button>` : `<p class="fin">Android : ouvrez le jeu dans Chrome, menu à trois points, puis « Installer l'application ». iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».</p>`}</section>`;
-const blocMaison = () => `<section class="bloc"><h3>${ic("games")} Thousand Labs Games</h3><p class="liens"><a href="${SITE}" target="_blank" rel="noopener">Nos autres jeux</a><a href="${APP.repo}" target="_blank" rel="noopener">Dépôt officiel</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp ${WA_TXT}</a></p><p class="fin">${APP.name} ${APP.version}</p></section>`;
+const blocInstall = () => HUB || autonome() ? "" : `<section class="bloc"><h3>${ic("down")} Installer</h3><p>Le jeu marche ensuite sans Internet.</p>${INST ? `<button class="btn plein" data-a="installer">Installer sur ce téléphone</button>` : `<p class="fin">Android : ouvrez le jeu dans Chrome, menu à trois points, puis « Installer l'application ». iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».</p>`}</section>`;
+const blocMaison = () => `<section class="bloc"><h3>${ic("games")} Thousand Labs Games</h3><p class="liens">${HUB ? `<a href="#" onclick="HUB.close();return false">Nos autres jeux</a>` : `<a href="${SITE}" target="_blank" rel="noopener">Nos autres jeux</a>`}<a href="${APP.repo}" target="_blank" rel="noopener">Dépôt officiel</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp ${WA_TXT}</a></p><p class="fin">${APP.name} ${APP.version}</p></section>`;
 if ("serviceWorker" in navigator && location.protocol === "https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* ---------- Partage : image dessinée sur le téléphone, puis partage natif ou appui long ---------- */
@@ -219,8 +223,8 @@ async function copier(t) { try { await navigator.clipboard.writeText(t); toast("
 /* ---------- Boucle d'interface : ECRANS[nom]() renvoie du HTML, data-a déclenche une action ---------- */
 let ECRAN = "accueil"; const ECRANS = {}, APRES = {}, ACT = {};
 function aller(e) { ECRAN = e; fermer(); rendre(); scrollTo(0, 0); }
-function rendre() { const a = $("#app"); a.className = "e-" + ECRAN; a.innerHTML = ECRANS[ECRAN](); if (APRES[ECRAN]) APRES[ECRAN](); }
-document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; const f = ACT[b.dataset.a] || ACT_COMMUN[b.dataset.a]; if (b.dataset.a === "aller") { son("tap"); return aller(b.dataset.v); } if (f) f(b.dataset.v, b); });
+function rendre() { const a = $("#app"); a.className = "e-" + ECRAN; a.innerHTML = ECRANS[ECRAN](); if (HUB && ECRAN === "accueil") a.insertAdjacentHTML("afterbegin", `<button class="versjeux" data-a="versJeux">${ic("back", 20)} Tous les jeux</button>`); if (APRES[ECRAN]) APRES[ECRAN](); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; if (b.dataset.a === "versJeux") return HUB.close(); const f = ACT[b.dataset.a] || ACT_COMMUN[b.dataset.a]; if (b.dataset.a === "aller") { son("tap"); return aller(b.dataset.v); } if (f) f(b.dataset.v, b); });
 const tete = (t, r) => `<header class="tete"><button data-a="aller" data-v="${r || "accueil"}" aria-label="Retour">${ic("back", 26)}</button><h1>${t}</h1></header>`;
 
 Object.assign(ICO, { lame: '<path d="M4 20C12 17 18 10 20.500 3.500 13 6 7 11 5.500 18M3.500 15.500l5 5"/>', cible: '<circle cx="12" cy="12" r="7"/><path d="M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5"/>', hexa: '<path d="M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9zM12 9v6M9.500 12.500L12 15l2.500-2.500"/>', trace: '<path d="M4 20V9h7V4M20 4v9h-6v7"/><circle cx="11" cy="3.500" r="1"/><circle cx="14" cy="20.500" r="1"/>', bouclier: '<path d="M12 3l8 3v6c0 5-3.500 7.800-8 9-4.500-1.200-8-4-8-9V6z"/>', perce: '<path d="M3 12h14M12 6.500l6 5.500-6 5.500M20.500 5v14"/>', vent: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>' });

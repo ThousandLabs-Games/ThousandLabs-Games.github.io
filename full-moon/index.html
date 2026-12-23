@@ -68,12 +68,13 @@ body{transition:background .4s}h1,h2,h3{font-family:var(--titre),Georgia,serif;f
 .fil{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 16px;padding:0}.fil li{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--carte);color:var(--doux)}.fil .fait{opacity:.45}.fil .la{background:var(--fort);color:var(--surfort)}
 .pt{margin:0 0 10px;gap:12px}.pt p{margin:0;font-size:18px;line-height:1.3}.pt b{display:block;font-size:15px;font-weight:600;color:var(--doux)}.pt .med{width:46px;height:46px}
 .rt button{min-height:44px;padding:0 12px;border:2px solid var(--trait);border-radius:12px;font-weight:650;font-size:15px}.rt .m button{background:var(--loup);border-color:var(--loup);color:#fff}
+.versjeux{position:absolute;top:10px;left:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:rgba(20,6,32,.55);color:#fff;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-const APP = { name: "Full Moon", k: "fm", prefix: "FM", version: "1.1.0", price: "1 000 F", pricePass: "2 000 F", site: "https://thousandlabs-games.github.io/full-moon/", repo: "https://github.com/ThousandLabs-Games/ThousandLabs-Games.github.io" };
+const APP = { name: "Full Moon", k: "fm", prefix: "FM", version: "1.1.1", price: "1 000 F", pricePass: "2 000 F", site: "https://thousandlabs-games.github.io/full-moon/", repo: "https://github.com/ThousandLabs-Games/ThousandLabs-Games.github.io" };
 /* ===== Noyau commun des jeux Thousand Labs Games =====
    Stockage, sons, fenêtres, icônes, licence (essai de 7 jours + code signé), partage d'image, installation.
    Chaque jeu définit d'abord APP = {name, k, prefix, version, price, site, repo, pub}. */
@@ -84,6 +85,9 @@ const WA = "221711216581", WA_TXT = "71 121 65 81", PAY_TXT = "78 145 66 70";
 /* Clé publique de New World : la seule de tous les jeux */
 const CLE = { x: "gwc78zldjurWjIIEKM5X7RrI_YlO1wu8Ic3v4-JFHHw", y: "xnSzDe_6d_eGuJRO8z5d867LmmE07nNn131pkRen0hA" };
 const SITE = "https://thousandlabs-games.github.io/";
+/* Ouvert dans New World (l'appli commune) : bouton de retour vers tous les jeux */
+const HUB = (() => { try { return window.parent !== window && window.parent.TGHUB || null; } catch (e) { return null; } })();
+window.tgAccueil = () => ECRAN === "accueil";
 const lsGet = (k, d) => { try { const v = localStorage.getItem(APP.k + "_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(APP.k + "_" + k, JSON.stringify(v)); } catch (e) {} };
 const SET = Object.assign({ sound: true, vibr: true }, lsGet("set", {}));
@@ -182,8 +186,8 @@ const inter = (l, k) => `<button class="inter" role="switch" aria-checked="${!!S
 let INST = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); INST = e; });
 const autonome = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
-const blocInstall = () => autonome() ? "" : `<section class="bloc"><h3>${ic("down")} Installer</h3><p>Le jeu marche ensuite sans Internet.</p>${INST ? `<button class="btn plein" data-a="installer">Installer sur ce téléphone</button>` : `<p class="fin">Android : ouvrez le jeu dans Chrome, menu à trois points, puis « Installer l'application ». iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».</p>`}</section>`;
-const blocMaison = () => `<section class="bloc"><h3>${ic("games")} Thousand Labs Games</h3><p class="liens"><a href="${SITE}" target="_blank" rel="noopener">Nos autres jeux</a><a href="${APP.repo}" target="_blank" rel="noopener">Dépôt officiel</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp ${WA_TXT}</a></p><p class="fin">${APP.name} ${APP.version}</p></section>`;
+const blocInstall = () => HUB || autonome() ? "" : `<section class="bloc"><h3>${ic("down")} Installer</h3><p>Le jeu marche ensuite sans Internet.</p>${INST ? `<button class="btn plein" data-a="installer">Installer sur ce téléphone</button>` : `<p class="fin">Android : ouvrez le jeu dans Chrome, menu à trois points, puis « Installer l'application ». iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».</p>`}</section>`;
+const blocMaison = () => `<section class="bloc"><h3>${ic("games")} Thousand Labs Games</h3><p class="liens">${HUB ? `<a href="#" onclick="HUB.close();return false">Nos autres jeux</a>` : `<a href="${SITE}" target="_blank" rel="noopener">Nos autres jeux</a>`}<a href="${APP.repo}" target="_blank" rel="noopener">Dépôt officiel</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp ${WA_TXT}</a></p><p class="fin">${APP.name} ${APP.version}</p></section>`;
 if ("serviceWorker" in navigator && location.protocol === "https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* ---------- Partage : image dessinée sur le téléphone, puis partage natif ou appui long ---------- */
@@ -198,8 +202,8 @@ async function copier(t) { try { await navigator.clipboard.writeText(t); toast("
 /* ---------- Boucle d'interface : ECRANS[nom]() renvoie du HTML, data-a déclenche une action ---------- */
 let ECRAN = "accueil"; const ECRANS = {}, APRES = {}, ACT = {};
 function aller(e) { ECRAN = e; fermer(); rendre(); scrollTo(0, 0); }
-function rendre() { const a = $("#app"); a.className = "e-" + ECRAN; a.innerHTML = ECRANS[ECRAN](); if (APRES[ECRAN]) APRES[ECRAN](); }
-document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; const f = ACT[b.dataset.a] || ACT_COMMUN[b.dataset.a]; if (b.dataset.a === "aller") { son("tap"); return aller(b.dataset.v); } if (f) f(b.dataset.v, b); });
+function rendre() { const a = $("#app"); a.className = "e-" + ECRAN; a.innerHTML = ECRANS[ECRAN](); if (HUB && ECRAN === "accueil") a.insertAdjacentHTML("afterbegin", `<button class="versjeux" data-a="versJeux">${ic("back", 20)} Tous les jeux</button>`); if (APRES[ECRAN]) APRES[ECRAN](); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; if (b.dataset.a === "versJeux") return HUB.close(); const f = ACT[b.dataset.a] || ACT_COMMUN[b.dataset.a]; if (b.dataset.a === "aller") { son("tap"); return aller(b.dataset.v); } if (f) f(b.dataset.v, b); });
 const tete = (t, r) => `<header class="tete"><button data-a="aller" data-v="${r || "accueil"}" aria-label="Retour">${ic("back", 26)}</button><h1>${t}</h1></header>`;
 
 Object.assign(ICO, { goutte: '<path d="M4 3l4 4.500h8L20 3l.5 9-3 3.500M3.500 12l3 3.500M12 12.500s4 4 4 6a4 4 0 0 1-8 0c0-2 4-6 4-6z"/>', oeil2: '<path d="M3 10c2.500 4 5.500 5.500 9 5.500s6.500-1.500 9-5.500M6 14l-1.500 2.500M12 15.500V19M18 14l1.500 2.500"/><path d="M8 9.500a4 4 0 0 1 8 0"/>', renard: '<path d="M3.500 4l5.500 3.500h6L20.500 4l-1 8.500L12 20l-7.500-7.500zM4.500 12.500L10 14l2 6M19.500 12.500L14 14l-2 6"/>', soeurs: '<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M3 20l3-8h4l2 5 2-5h4l3 8zM12 17v3"/>', bouc: '<path d="M8 9C4 9 3 6 4 3c1 3 4 3 5 4h6c1-1 4-1 5-4 1 3 0 6-4 6M8 9l1.500 8L12 19l2.500-2L16 9M12 19v3M10.500 12v.01M13.500 12v.01"/>', feuille2: '<path d="M5 19C4 10 10 4 20 4c0 10-5 16-13 14M4 21c2-6 6-9 10-11"/>', flute: '<path d="M4 17L17 4l3 3L7 20zM10.500 13.500v.01M13 11v.01M15.500 8.500v.01M4 17l-1 1 3 3 1-1"/>', loup: '<path d="M4 3l4 4.500h8L20 3l.5 9-3 3.500L12 21l-5.500-5.500-3-3.500zM8.500 12l2 1M15.500 12l-2 1M12 17.500v.01"/>', maison: '<path d="M3.500 11L12 4l8.500 7M6 9.500V20h12V9.500M10 20v-6h4v6"/>', fiole: '<path d="M9.500 3h5M10.500 3v6L5 18.500A1.800 1.800 0 0 0 6.600 21h10.800a1.800 1.800 0 0 0 1.600-2.500L13.500 9V3M8 14.500h8"/>', cible: '<circle cx="12" cy="12" r="7"/><path d="M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5"/>', coeur: '<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.300 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z"/>', bouclier: '<path d="M12 3l8 3v6c0 5-3.500 7.800-8 9-4.500-1.200-8-4-8-9V6z"/>', canne: '<path d="M9 21V8a4 4 0 0 1 8 0v1.500"/><path d="M7 13h4"/>', plume: '<path d="M20 4C12 4 7 8.500 6.500 16L4 20M6.500 16c7 .5 11.500-4 13.500-12M10 12.500h5"/>', grelot: '<path d="M5 17c0-7 2.500-11 7-11s7 4 7 11zM12 6V3.500M9 21h6M5 17h14"/>' });
